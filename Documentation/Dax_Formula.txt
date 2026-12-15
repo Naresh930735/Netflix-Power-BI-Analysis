@@ -1,0 +1,21 @@
+Average IMDB Score Movies = CALCULATE(AVERAGE(Netflix[imdb_score]),Netflix[type]="Movie" )
+
+Average IMDB Score Shows = CALCULATE(AVERAGE(Netflix[imdb_score]),Netflix[type]="Show" )
+
+Average IMDB Vote Movies = CALCULATE(AVERAGE(Netflix[imdb_votes]),Netflix[type]="Movie" )
+
+Average IMDB Vote Shows = CALCULATE(AVERAGE(Netflix[imdb_votes]),Netflix[type]="Show" )
+
+Average Runtime = AVERAGE(Netflix[runtime])
+
+Average Runtime Movie = CALCULATE(AVERAGE(Netflix[runtime]),Netflix[type]="Movie" )
+
+Average Runtime Show = CALCULATE(AVERAGE(Netflix[runtime]),Netflix[type]="Show" )
+
+Total IMDB Votes = SUM(Netflix[imdb_votes])
+
+Total Movies = CALCULATE(COUNTA(Netflix[type]),Netflix[type]="Movie" )
+
+Total Shows = CALCULATE(COUNTA(Netflix[type]),Netflix[type]="Show" ) 
+
+Total Titles = COUNTA(Netflix[title] )

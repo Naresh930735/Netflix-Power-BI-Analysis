@@ -1,0 +1,106 @@
+NETFLIX MOVIES & TV SHOWS ANALYSIS
+Key Insights and Business Recommendations
+============================================================
+
+1. PROJECT OVERVIEW
+This Power BI project explores the distribution, IMDb ratings,
+audience voting activity, runtime and age certification of movies
+and TV shows in the Netflix dataset. The dashboard selection covers
+release years 1972 to 2022.
+
+2. KEY PERFORMANCE INDICATORS
+Total titles: 5,264
+Total movies: 3,389 (64.38%)
+Total TV shows: 1,875 (35.62%)
+Average movie runtime: 101.39 minutes
+Average show runtime: 39.01 minutes
+Average IMDb score (movies): 6.26/10
+Average IMDb score (shows): 7.02/10
+Average IMDb votes (movies): 26.56K
+Average IMDb votes (shows): 17.46K
+
+3. KEY ANALYTICAL INSIGHTS
+
+Insight 1: Top-performing movies and TV shows
+Inception leads the custom IMDb popularity ranking with a score
+of 19.96 million, followed by Forrest Gump (17.55 million).
+Breaking Bad is the highest-ranked TV show (16.41 million).
+Other prominent titles include Django Unchained, Saving Private
+Ryan and Stranger Things.
+
+The popularity metric is calculated as IMDb score multiplied by
+IMDb votes. It rewards both high ratings and large voting volumes,
+but is not an official IMDb rating or a measure of Netflix views.
+
+Insight 2: Content distribution by release year
+Movies account for nearly two-thirds of the selected catalogue.
+Both movies and shows become substantially more represented after
+2015, with a high concentration of titles in the late 2010s.
+The dataset is therefore skewed toward more recent releases.
+This describes catalogue composition, not Netflix's annual
+production or acquisition activity.
+
+Insight 3: IMDb rating trends
+Average IMDb scores fluctuate considerably in earlier release
+cohorts and show a gradual decline from the early 2000s toward
+2022. TV shows have a higher overall average rating than movies
+by 0.76 points (7.02 versus 6.26). This is an observed association,
+not proof that newer content is objectively worse. Older cohorts
+may contain fewer and more selectively retained titles.
+
+Insight 4: Audience voting activity
+Movies receive approximately 52% more IMDb votes per title on
+average than TV shows (26.56K versus 17.46K). The annual voting
+visual also shows substantially higher voting volumes for many
+recent release cohorts, especially during the 2010s. The decline
+at the end of the period may reflect shorter exposure time or
+incomplete coverage. IMDb votes are not Netflix viewership, and
+release-year comparisons do not establish when votes were cast.
+
+Insight 5: Runtime trends
+Movies average 101.39 minutes, while shows average 39.01 minutes
+in the dataset. Movie runtimes generally decline from higher and
+more volatile historical levels toward approximately 100 minutes
+in recent years. Show runtimes generally increase in more recent
+cohorts. Show runtime should be interpreted according to the
+source field definition, rather than as total series duration.
+
+Insight 6: Age certification and IMDb ratings
+The combined-content certification visual shows TV-14 among the
+highest average IMDb scores (approximately 7.3), followed by
+TV-MA (approximately 7.1). Several other categories cluster
+around 6.2 to 6.9. Certification is associated with differences
+in average ratings, but does not establish a causal effect.
+For a movie-only conclusion, apply the MOVIE slicer and compare
+certification categories alongside their title counts.
+
+4. BUSINESS RECOMMENDATIONS
+- Investigate the characteristics of highly rated TV shows and
+  highly voted movies to identify potential content opportunities.
+- Use both rating and vote volume when evaluating audience response.
+- Compare content performance within release-year cohorts and
+  content types to reduce misleading comparisons.
+- Include title counts when evaluating certification categories.
+- Use actual viewing hours, completion rates and subscriber data
+  before making content investment or acquisition decisions.
+
+5. DATA LIMITATIONS AND METHODOLOGY
+- Findings are based on the dashboard export with the 1972-2022
+  selection, not the entire historical or current Netflix catalogue.
+- Missing age certifications were classified as Unknown.
+- Missing IMDb votes were replaced with zero; this can lower
+  average votes and custom popularity scores.
+- Zero runtime values were replaced with an average runtime;
+  imputation can affect runtime comparisons.
+- The custom popularity score favors titles with more votes.
+- The annual voting chart aggregation should be verified against
+  its DAX measure before interpreting it as votes per title.
+- Findings are descriptive and do not establish causation.
+
+6. CONCLUSION
+The selected Netflix catalogue is movie-dominated and concentrated
+in recent release years. TV shows achieve higher average IMDb
+ratings, whereas movies attract more IMDb votes per title. The
+analysis demonstrates how Power Query transformations, DAX measures
+and interactive Power BI visuals can convert raw entertainment
+data into actionable, appropriately qualified insights.

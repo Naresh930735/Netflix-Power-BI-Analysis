@@ -1,0 +1,72 @@
+## ETL Process (Extract, Transform, Load)
+
+The Netflix dataset was extracted from an Excel file and imported into Power BI. Power Query Editor was used to perform data cleaning, preprocessing, and transformation to ensure data consistency and prepare the dataset for analysis and visualization.
+
+### 1. Data Extraction
+- Imported the Netflix dataset from an Excel file into Power BI.
+- Opened Power Query Editor to inspect the dataset structure, column headers, data types, and missing values.
+
+### 2. Data Transformation and Cleaning
+
+#### Step 1: Promoted Column Headers
+- The imported dataset initially contained generic column names such as `Column1`, `Column2`, and so on.
+- Applied the **Use First Row as Headers** transformation to assign meaningful column names.
+
+#### Step 2: Corrected Data Types
+- Changed the data types of selected columns from the default `Any` data type to their appropriate data types.
+
+| Column | Original Data Type | Updated Data Type |
+|---|---|---|
+| index | Any | Whole Number |
+| id | Any | Text |
+| title | Any | Text |
+| type | Any | Text |
+
+- This ensured data type consistency and supported accurate data processing.
+
+#### Step 3: Handled Missing Age Certifications
+- Identified null values in the `age_certification` column.
+- Replaced null values with `Unknown`.
+- Retained records with unavailable age certifications without assigning incorrect classifications.
+
+#### Step 4: Reconstructed the Index Column
+- The original index column started from 0.
+- Created a new index column starting from 1.
+- Removed the original index column.
+- Reordered the new index column to the beginning of the dataset.
+
+This improved record numbering and dataset readability.
+
+#### Step 5: Handled Invalid Runtime Values
+- Identified records containing 0 in the `runtime` column.
+- Replaced zero runtime values with the average runtime.
+- Applied mean imputation to retain records and reduce the impact of invalid runtime values on subsequent analysis.
+
+#### Step 6: Handled Missing IMDb Votes
+- Identified null values in the `imdb_votes` column.
+- Replaced null values with 0 to facilitate numerical calculations.
+- Retained records with unavailable voting information.
+
+#### Step 7: Feature Engineering
+- Created a new custom column named `overall_rating` by multiplying the IMDb score by the number of IMDb votes.
+
+**Formula:**
+
+`overall_rating = [imdb_score] * [imdb_votes]`
+
+- Changed the data type of the newly created column to Decimal Number.
+- Developed a custom rating metric that considers both IMDb scores and voting volume, helping identify titles with strong ratings and high audience engagement.
+
+### 3. Data Loading
+- Applied all transformations using the **Close & Apply** option in Power Query Editor.
+- Loaded the transformed dataset into the Power BI data model.
+- Used the prepared dataset for further analysis, KPI development, and interactive dashboard creation.
+
+### ETL Outcomes
+- Standardized column headers and data types.
+- Handled missing and invalid values.
+- Improved dataset consistency and readability.
+- Created a custom analytical metric through feature engineering.
+- Prepared an analysis-ready dataset for Power BI visualization.
+
+**Tools Used:** Microsoft Excel, Power BI Desktop, Power Query Editor.
