@@ -69,7 +69,7 @@ The full dashboard covers 1953–2022 (5,283 titles). The focused 50-year analys
 - [Dashboard PDF](Dashboard/Netflix_Dashboard.pdf)
 - [Business problems](Documentation/Business_Problem.txt)
 - [ETL process](Documentation/ETL_Process.txt)
-- [DAX formulas](Documentation/DAX_Formulas.txt)
+- [DAX formulas](Documentation/DAX_Formula.txt)
 - [Detailed insights](Documentation/Netflix_Insights.txt)
 
 ## How to Use
